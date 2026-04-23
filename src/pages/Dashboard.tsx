@@ -902,7 +902,9 @@ const Dashboard = () => {
   const chipsContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetch(`${API_URL}/sectors`)
+    fetch(`${API_URL}/sectors`, {
+      headers: { 'ngrok-skip-browser-warning': '1' }
+    })
       .then(res => res.json())
       .then(data => setSectors(Array.isArray(data) ? data : []))
       .catch(() => setSectors([]));
@@ -913,7 +915,9 @@ const Dashboard = () => {
       ? `${API_URL}/analytics/filter?limit=20`
       : `${API_URL}/analytics/filter?sectorId=${selectedSector}&limit=20`;
 
-    fetch(url)
+    fetch(url, {
+      headers: { 'ngrok-skip-browser-warning': '1' }
+    })
       .then(res => res.json())
       .then(data => {
         const stockList = data.data || [];
@@ -942,7 +946,9 @@ const Dashboard = () => {
       url += `&from=${customRange.from}&to=${customRange.to}`;
     }
 
-    fetch(url)
+    fetch(url, {
+      headers: { 'ngrok-skip-browser-warning': '1' }
+    })
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) {
