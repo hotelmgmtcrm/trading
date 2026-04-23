@@ -827,7 +827,6 @@ import {
   ArrowDownRight,
   Activity,
   BarChart2,
-  LayoutGrid,
   TrendingUp,
   Calendar,
   Filter,
